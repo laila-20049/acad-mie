@@ -1,4 +1,3 @@
-// Mobile Menu Toggle
 document.addEventListener('DOMContentLoaded', function() {
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const navMenu = document.getElementById('navMenu');
@@ -10,7 +9,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Close mobile menu when clicking on a link
     const navLinks = document.querySelectorAll('.nav-link');
     navLinks.forEach(link => {
         link.addEventListener('click', function() {
@@ -19,7 +17,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Smooth scrolling for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
@@ -36,7 +33,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Form submission
     const ctaForm = document.getElementById('ctaForm');
     if (ctaForm) {
         ctaForm.addEventListener('submit', function(e) {
@@ -46,16 +42,13 @@ document.addEventListener('DOMContentLoaded', function() {
             const email = document.getElementById('email').value;
             
             if (name && email) {
-                // Show success message
                 alert(`Thank you, ${name}! We'll send course information to ${email}.`);
                 
-                // Reset form
                 ctaForm.reset();
             }
         });
     }
 
-    // Scroll animations
     const observerOptions = {
         threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'
@@ -70,14 +63,12 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }, observerOptions);
 
-    // Observe elements for animation
     const animateElements = document.querySelectorAll('.course-category, .benefit-card, .testimonial-card');
     animateElements.forEach(el => {
         el.style.animationPlayState = 'paused';
         observer.observe(el);
     });
 
-    // Header background on scroll
     window.addEventListener('scroll', function() {
         const header = document.querySelector('.header');
         if (window.scrollY > 100) {
@@ -87,7 +78,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Add mobile menu styles
     const style = document.createElement('style');
     style.textContent = `
         @media (max-width: 768px) {
@@ -134,7 +124,6 @@ document.addEventListener('DOMContentLoaded', function() {
     document.head.appendChild(style);
 });
 
-// Add some interactive effects
 document.addEventListener('mousemove', function(e) {
     const cursor = document.querySelector('.custom-cursor');
     if (!cursor) {
@@ -159,7 +148,6 @@ document.addEventListener('mousemove', function(e) {
     cursor2.style.top = e.clientY + 'px';
 });
 
-// Add hover effects for interactive elements
 document.querySelectorAll('.btn, .course-card, .benefit-card, .testimonial-card').forEach(el => {
     el.addEventListener('mouseenter', function() {
         const cursor = document.querySelector('.custom-cursor');
@@ -178,7 +166,6 @@ document.querySelectorAll('.btn, .course-card, .benefit-card, .testimonial-card'
     });
 });
 
-// Remove cursor on touch devices
 document.addEventListener('touchstart', function() {
     const cursor = document.querySelector('.custom-cursor');
     if (cursor) {
@@ -191,11 +178,9 @@ document.addEventListener('touchend', function() {
         cursor.style.display = 'none';
     }
 }, { once: true });
-// Re-add cursor when switching back to mouse
 document.addEventListener('mousemove', function() {
     const cursor = document.querySelector('.custom-cursor');
     if (cursor) {
         cursor.style.display = 'block';
     }
 }, { once: true });
-// End of script.js
